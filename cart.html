@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h2> 🛒 Your Cart</h2>
+{% if orders %}
+<table border = "1" cellpadding = "10">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.book.title }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>₹{{ order.book.price }}</td>
+            <td>₹{{ order.total_price }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><strong>Total price:</strong> {{total}}</p>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
